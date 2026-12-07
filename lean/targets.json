@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-225644-A1FD-HausmannOddGirthSevenIndependentSetPartition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple graph $G$ of maximum degree at most three and odd girth at least seven admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent and every connected component of the induced subgraph $G[R]$ has at most five vertices?",
+          "title": "Hausmann’s Question 5.5 on independent-set partitions at odd girth at least seven",
+          "value": "An affirmative answer would improve the component-order bound of six to five on this graph class. Every residual component, even with one added vertex from the independent part, would then be bipartite because it has at most six vertices. This supplies the partition condition for Hausmann’s route to the weighted Max Cut bound of 4/5 on this class."
+        },
+        "zh": {
+          "statement": "对每个最大度至多三、奇围长至少七的有限简单图 $G$，是否都存在顶点划分 $V(G)=L\\sqcup R$，使得 $L$ 是独立集，且 $R$ 的诱导子图 $G[R]$ 的每个连通分量至多有五个顶点？",
+          "title": "Hausmann 问题 5.5：奇围长至少七的次三正则图的独立集划分",
+          "value": "若答案为肯定，就能将这类图的剩余分量阶上界从六降至五。每个剩余分量即使加入独立集中的一个顶点也至多有六个顶点，因此仍为二分图。这给出了 Hausmann 用来推出该图类加权最大割下界 $4/5$ 的划分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Hausmann"
+        ],
+        "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.5.",
+        "path": "README.md",
+        "prior_credit": "Will Hausmann posed Question 5.5. Lemma 4.7 of the paper credits Berke and Szabó with the bound of six vertices per residual component for triangle-free subcubic graphs.",
+        "revision": "5ec51507a37a6f5820cafb003c6474e6b53a36fd",
+        "sha256": "d54c482c664322bdd6f889e4b842d64b5c6f7ca67cc6fb808a409a3a67e4b98f"
+      },
+      "state": "preparing",
+      "target_digest": "fcdeb878ba29528e176e388330094e03f9049ab8645615605dcae48fa8efebce"
+    }
+  }
 }
