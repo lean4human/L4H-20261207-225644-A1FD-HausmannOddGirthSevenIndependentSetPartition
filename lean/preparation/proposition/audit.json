@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The type may be empty. No connectedness, vertex count, or nonempty edge set is imposed.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The existential partition is sought separately for each such graph.",
+      "definitions": "SimpleGraph has symmetric, irreflexive adjacency. Finite has no order bound or required enumeration.",
+      "dependencies": "The universe-zero vertex type gives all finite graphs up to relabeling by Fin n. All the predicates are graph-isomorphism invariant.",
+      "hypotheses": "Degree and odd girth are the only further requirements on the finite simple graph.",
+      "nonvacuity": "A simple single edge on two vertices is a qualifying finite graph.",
+      "quantifiers": "The universal quantifiers range over every finite vertex type and every simple graph on it.",
+      "scope_and_credit": "Section 1 starts “Let” with a “finite simple edge-weighted graph”. Question 5.5 asks a structural question about its underlying simple graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero, one, two and three are allowed, including mixed degrees and isolated vertices.",
+      "clause": "maximum-degree-three",
+      "conclusion": "Every finite graph satisfying this and the odd-cycle premise must admit the required partition.",
+      "definitions": "neighborSet v is the set of adjacent vertices. On a finite vertex type its ncard is the degree.",
+      "dependencies": "Finiteness makes every neighbor set finite. Mathlib supplies the graph and set cardinality definitions.",
+      "hypotheses": "The pointwise upper bound is inclusive at three and is an antecedent of the claim.",
+      "nonvacuity": "The three-leaf star meets this bound at equality at its center and satisfies the odd-cycle premise.",
+      "quantifiers": "For the selected graph the bound is required at every vertex.",
+      "scope_and_credit": "Section 1 defines a graph as “subcubic if every vertex has degree at most three”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd cycles of length seven are allowed. Triangles and five-cycles are excluded. Short even cycles and graphs with no odd cycle are allowed.",
+      "clause": "odd-girth-at-least-seven",
+      "conclusion": "The partition is required for each graph satisfying this antecedent and the degree bound.",
+      "definitions": "Walk indicates an adjacency walk. IsCycle requires a nonempty circuit with no repeated vertex except its start and finish. Walk.length counts edges.",
+      "dependencies": "Mathlib's closed walk and IsCycle definitions give ordinary simple cycles, rooted and oriented for representation.",
+      "hypotheses": "All odd cycles have length at least seven. The odd-cycle statement is an antecedent.",
+      "nonvacuity": "The cycle graph on seven vertices is subcubic and realizes the odd-length threshold. A cycle graph on four vertices satisfies the premise by bipartiteness.",
+      "quantifiers": "For every base vertex and closed walk at it, the length bound applies if the walk is a cycle and has odd length.",
+      "scope_and_credit": "Section 1 defines odd girth via the shortest odd cycle. Section 5 includes bipartite graphs. Question 5.5 uses the phrase “odd girth at least seven”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty side is permitted. On the empty graph both sides are empty.",
+      "clause": "existence-of-partition",
+      "conclusion": "The two sides form a partition and are used in both subsequent conjuncts.",
+      "definitions": "Disjoint enforces an empty intersection and equality to Set.univ makes their union the full vertex set.",
+      "dependencies": "Set V uses the same ambient vertex type as G and Mathlib supplies the set operations.",
+      "hypotheses": "The existence claim follows the degree and cycle antecedents.",
+      "nonvacuity": "On a single edge either assignment of one endpoint to each side satisfies disjoint cover and the two remaining conditions.",
+      "quantifiers": "For each qualifying graph there exist two subsets of that graph's vertex type.",
+      "scope_and_credit": "Question 5.5 asks to “admit a partition” of V(G). The word partition supplies disjointness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sets and singleton sets are independent. No maximality or cardinality condition is imposed.",
+      "clause": "independent-left-side",
+      "conclusion": "The left part is independent in the original graph.",
+      "definitions": "Mathlib's IsIndepSet is pairwise nonadjacency in G.",
+      "dependencies": "Mathlib's isIndepSet_iff expresses this predicate as Set.Pairwise nonadjacency.",
+      "hypotheses": "The clause applies to the left part of the partition provided for each qualifying graph.",
+      "nonvacuity": "For a bipartite qualifying graph either color class is a choice of independent left part.",
+      "quantifiers": "The chosen left subset has no adjacent pair of distinct vertices.",
+      "scope_and_credit": "Question 5.5 says “such that L is independent”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A component of exactly five vertices meets the bound. A singleton has order one. If R is empty there are no components.",
+      "clause": "right-component-order",
+      "conclusion": "Every component has at most five vertices.",
+      "definitions": "G.induce R restricts adjacency to the subtype of vertices in R. C.supp is the set of vertices in the reachability class C. Nat.card counts the subtype of that finite set.",
+      "dependencies": "The subtype R and the further subtype C.supp inherit finiteness from V. ConnectedComponent includes the reachability class of each isolated vertex.",
+      "hypotheses": "The bound uses the right part of the disjoint cover in the original finite graph.",
+      "nonvacuity": "For the two color classes of a qualifying bipartite graph, each right vertex is an isolated vertex of the induced graph.",
+      "quantifiers": "For the same chosen right part every connected component of its induced graph is bounded.",
+      "scope_and_credit": "Question 5.5 says “every component of G[R] has order at most five”. Lemma 4.7 gives order six on the triangle-free subcubic class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5367e514a4d1ba4db5362f255a1214b0322c6fefc74d784852bcd41ddc958626",
+  "repository": "lean4human/L4H-20261207-225644-A1FD-HausmannOddGirthSevenIndependentSetPartition",
+  "reviewer_operation": "site-review-a74s8BAUikuzXO6JYvN6Hnn8Tg9d4KVeGzJI70USE3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.5 asks for one partition per qualifying graph with two requirements on that same partition. The clauses below cover the ambient finite simple graph, the maximum degree and odd-cycle hypotheses, existence of a disjoint cover, independence of its left side, and the order bound on every right-side induced component. The surrounding questions and weighted Max Cut results have distinct statements. Theorem 1.6 treats the weighted bound at odd girth at least nine. The last paragraph of Section 5 states the weighted consequence of a positive answer to Question 5.5 conditionally. The source reads “Does every subcubic graph G of odd girth at least seven admit a partition V(G)=L∪R such that L is independent and every component of G[R] has order at most five?” An edgeless graph has the partition L = V and R = ∅, including the empty graph. The edge requirement attached to the ratio class in Section 5 belongs to that ratio definition. Bipartite graphs satisfy the cycle premise, and their two color classes leave singleton components on the right. Disconnected graphs, isolated vertices, short even cycles, and a shortest odd cycle of length exactly seven are all in scope.",
+  "source_digest": "d54c482c664322bdd6f889e4b842d64b5c6f7ca67cc6fb808a409a3a67e4b98f",
+  "target_id": "proposition"
+}
