@@ -1,3 +1,19 @@
+# Hausmann’s Question 5.5 on independent-set partitions at odd girth at least seven
+
+## Original statement
+
+Does every finite simple graph $G$ of maximum degree at most three and odd girth at least seven admit a partition $V(G)=L\sqcup R$ such that $L$ is independent and every connected component of the induced subgraph $G[R]$ has at most five vertices?
+
+## Source or original work
+
+Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1 (3 November 2026), §5 (Conclusion), Question 5.5.
+
+## Definitions and assumptions
+
+Odd girth at least seven means that every odd cycle of $G$ has length at least seven. This includes bipartite graphs, which have no odd cycles. The parts $L$ and $R$ are disjoint and their union is $V(G)$. A component consisting of an isolated vertex has order one.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
