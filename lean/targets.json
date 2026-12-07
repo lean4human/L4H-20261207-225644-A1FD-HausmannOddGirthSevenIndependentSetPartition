@@ -24,6 +24,30 @@
           "value": "若答案为肯定，就能将这类图的剩余分量阶上界从六降至五。每个剩余分量即使加入独立集中的一个顶点也至多有六个顶点，因此仍为二分图。这给出了 Hausmann 用来推出该图类加权最大割下界 $4/5$ 的划分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "An edgeless graph has the partition L = V and R = ∅, including the empty graph. The edge requirement attached to the ratio class in Section 5 belongs to that ratio definition. Bipartite graphs satisfy the cycle premise, and their two color classes leave singleton components on the right. Disconnected graphs, isolated vertices, short even cycles, and a shortest odd cycle of length exactly seven are all in scope.",
+        "correspondence": {
+          "conclusion": "There exist two disjoint subsets covering the vertices. The left side is independent, and every component of the induced right graph has at most five vertices.",
+          "correspondence": "The six clause anchors are exact substrings of the frozen portal manuscript and Target.lean. The original article's maximum-degree definition and Section 5 language justify their scope.",
+          "definitions": "The paper's Section 1 works with finite simple graphs and says “subcubic if every vertex has degree at most three.” It defines odd girth as “the length of its shortest odd cycle.” Section 5 explicitly includes bipartite graphs in an odd-girth-at-least class.",
+          "hypotheses": "The base graph is finite, simple and subcubic, and its odd cycles have length at least seven. Neighbor-set cardinality is degree on a finite vertex type. The IsCycle and Odd antecedents express the restriction to odd simple cycles.",
+          "reviewer": "site-review-a74s8BAUikuzXO6JYvN6Hnn8Tg9d4KVeGzJI70USE3A",
+          "scope": "wishpool_target_prop gives the affirmative assertion of the yes/no question. A refutation would prove its negation. Lemma 4.7 and the weighted consequences provide mathematical context for Question 5.5.",
+          "source_statement": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, Section 5, Question 5.5. “Does every subcubic graph G of odd girth at least seven admit a partition V(G)=L∪R such that L is independent and every component of G[R] has order at most five?” Math typography is rendered as plain text. https://arxiv.org/html/2611.05178v1#S5.Thmtheorem5"
+        },
+        "dependencies": "The target imports Mathlib only. The pinned repository environment uses Lean 4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. The downloaded frozen target compiled with warnings treated as errors.",
+        "domains": "A finite vertex type represents any finite vertex set up to bijection. A SimpleGraph is undirected and loopless with a single adjacency predicate. The sides are arbitrary subsets and an induced component is a class of vertices reachable within the right subset.",
+        "evidence": {
+          "audit_sha256": "8e173b4844fed1d982984c540bdde39a2c0f441eea74ef4ea9820c534bf98634",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5367e514a4d1ba4db5362f255a1214b0322c6fefc74d784852bcd41ddc958626"
+        },
+        "nonvacuity": "A single edge and a three-leaf star witness the hypotheses with at least one edge. A seven-cycle also witnesses them and has a shortest odd cycle exactly at the threshold.",
+        "preparer": "site-publication-5ec51507a37a6f5820cafb003c6474e6b53a36fd",
+        "reviewer": "site-review-a74s8BAUikuzXO6JYvN6Hnn8Tg9d4KVeGzJI70USE3A",
+        "source_sha256": "d54c482c664322bdd6f889e4b842d64b5c6f7ca67cc6fb808a409a3a67e4b98f",
+        "target_digest": "fcdeb878ba29528e176e388330094e03f9049ab8645615605dcae48fa8efebce"
+      },
       "source": {
         "authors": [
           "Will Hausmann"
@@ -34,7 +58,7 @@
         "revision": "5ec51507a37a6f5820cafb003c6474e6b53a36fd",
         "sha256": "d54c482c664322bdd6f889e4b842d64b5c6f7ca67cc6fb808a409a3a67e4b98f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcdeb878ba29528e176e388330094e03f9049ab8645615605dcae48fa8efebce"
     }
   }
